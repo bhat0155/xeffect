@@ -15,7 +15,7 @@ export default function Navbar() {
         try{
             await logout()
         }catch(err){
-            console.log(err)
+            console.error(err)
         }finally{
             await refreshAuth();
             navigate("/public/ekam-xeffect", {replace: true})

@@ -18,7 +18,7 @@ export function useAuth(){
                 setIsAuthed(false);
                 setMyState(null);
             }else{
-                console.log("refreshAuth failed", err);
+                console.error("refreshAuth failed", err);
                 setIsAuthed(false);
                 setMyState(null)
             }
