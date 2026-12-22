@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {  apiUrl } from "../lib/api";
-import { useAuthContext } from "../contexts/AuthContext";
+import { useAuthContext } from "../contexts/useAuthContext";
 import { logout } from "../lib/habitsApi";
 
 export default function Navbar() {
@@ -15,7 +15,7 @@ export default function Navbar() {
         try{
             await logout()
         }catch(err){
-            console.log(err)
+            console.error(err)
         }finally{
             await refreshAuth();
             navigate("/public/ekam-xeffect", {replace: true})

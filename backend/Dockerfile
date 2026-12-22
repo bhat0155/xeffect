@@ -25,5 +25,8 @@ RUN npm install --omit=dev
 COPY --from=build /app/dist /app/dist
 COPY --from=build /app/src/generated /app/src/generated
 
+# run as the unprivileged user that the node image already provides
+USER node
+
 EXPOSE 4000
 CMD ["npm", "start"]

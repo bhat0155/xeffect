@@ -16,9 +16,9 @@ export async function apiFetch<T>(path: string, init: RequestInit={}):Promise<T>
       ...(init.headers || {}),
     }
         });
-    } catch (err: any) {
+    } catch (err) {
         const message =
-            err?.message === "Failed to fetch"
+            err instanceof Error && err.message === "Failed to fetch"
                 ? "Failed to fetch, please try after some time"
                 : "Network error, please try after some time";
         throw {
@@ -30,7 +30,7 @@ export async function apiFetch<T>(path: string, init: RequestInit={}):Promise<T>
 
     // if backend returns json {code, message}, keep it readable
     const text = await res.text();
-    let data: any = null;
+    let data: unknown = null;
 
     try{
         data = text ? JSON.parse(text): null
@@ -40,10 +40,11 @@ export async function apiFetch<T>(path: string, init: RequestInit={}):Promise<T>
 
     if(!res.ok){
         //normalise error
+        const body = (data ?? {}) as { code?: string; message?: string };
         const err = {
             status: res.status,
-            code: data?.code || "HTTP_ERROR",
-            message: data?.message || `Request failed (${res.status})`
+            code: body.code || "HTTP_ERROR",
+            message: body.message || `Request failed (${res.status})`
         };
         throw err;
     }

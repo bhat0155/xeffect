@@ -23,7 +23,10 @@ spec:
         - name: POSTGRES_USER
           value: xeffect
         - name: POSTGRES_PASSWORD
-          value: xeffect
+          valueFrom:
+            secretKeyRef:
+              name: xeffect-db-secret
+              key: POSTGRES_PASSWORD
         - name: POSTGRES_DB
           value: xeffect
         volumeMounts:

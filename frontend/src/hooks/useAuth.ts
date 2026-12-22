@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getMe } from "../lib/habitsApi";
-
-type HabitState = any;
+import type { ApiError, HabitState } from "../types/habit";
 
 export function useAuth(){
     const [loading, setLoading]=useState(true);
@@ -14,12 +13,12 @@ export function useAuth(){
             const data = await getMe()
             setIsAuthed(true);
             setMyState(data)
-        }catch(err: any){
-            if(err?.status===401){
+        }catch(err){
+            if((err as Partial<ApiError> | null)?.status===401){
                 setIsAuthed(false);
                 setMyState(null);
             }else{
-                console.log("refreshAuth failed", err);
+                console.error("refreshAuth failed", err);
                 setIsAuthed(false);
                 setMyState(null)
             }
