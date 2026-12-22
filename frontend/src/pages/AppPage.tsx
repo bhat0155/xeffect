@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import { useAuthContext } from "../contexts/AuthContext";
+import { useAuthContext } from "../contexts/useAuthContext";
 import HabitGrid from "../components/HabitGrid";
 import type { HabitState } from "../types/habit";
 import { useMemo, useState } from "react";
@@ -19,7 +19,7 @@ export default function AppPage() {
 
   // Find the editable day (backend controls this)
   const editableDay = useMemo(() => {
-    const box = myState?.boxes?.find((b:any) => b.canEdit);
+    const box = myState?.boxes?.find((b) => b.canEdit);
     return box?.day ?? null;
   }, [myState?.boxes]);
 
@@ -75,8 +75,9 @@ export default function AppPage() {
     try {
       const nextState = await saveToday(s.habit.id);
       setMyState(nextState); // keep AI banner without refresh
-    } catch (e: any) {
-      setSaveErr(e?.message ?? "Failed to save today. Please try again.");
+    } catch (e) {
+      const message = (e as { message?: string } | null)?.message;
+      setSaveErr(message ?? "Failed to save today. Please try again.");
     } finally {
       setSaving(false);
     }

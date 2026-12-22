@@ -33,8 +33,8 @@ export default function CreateHabitModal({ onClose, onCreated }: Props) {
       await onCreated();
 
       onClose(); // unmounts the modal (since parent stops rendering it)
-    } catch (e: any) {
-      setErr(e);
+    } catch (e) {
+      setErr(e as ApiError);
     } finally {
       setSubmitting(false);
     }

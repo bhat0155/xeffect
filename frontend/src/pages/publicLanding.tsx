@@ -6,7 +6,7 @@ import heroImage from "../assets/Quote_2.png";
 import { getPublic } from "../lib/habitsApi";
 import type { HabitState, ApiError } from "../types/habit";
 import { apiUrl } from "../lib/api";
-import { useAuthContext } from "../contexts/AuthContext";
+import { useAuthContext } from "../contexts/useAuthContext";
 
 
 const SLUG = "ekam-xeffect";
@@ -42,9 +42,9 @@ export default function Public() {
         const data = await getPublic(SLUG);
         if (!alive) return;
         setState(data);
-      } catch (e: any) {
+      } catch (e) {
         if (!alive) return;
-        setErr(e);
+        setErr(e as ApiError);
         setState(makeEmptyState());
       } finally {
         if (alive) setLoading(false);

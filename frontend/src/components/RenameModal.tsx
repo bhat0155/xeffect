@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { renameHabit } from "../lib/habitsApi";
+import type { HabitState } from "../types/habit";
 
 type Props = {
   habitId: string;
   initialName: string;
   onClose: () => void;
-  onRenamed: (nextState: any) => void; // keep simple like your project style
+  onRenamed: (nextState: HabitState) => void;
 };
 
 export default function RenameHabitModal({
@@ -40,8 +41,9 @@ export default function RenameHabitModal({
       const nextState = await renameHabit(habitId, trimmed);
       onRenamed(nextState); // this is where you'll call setMyState(nextState)
       onClose();
-    } catch (e: any) {
-      setErr(e?.message ?? "Rename failed. Please try again.");
+    } catch (e) {
+      const message = (e as { message?: string } | null)?.message;
+      setErr(message ?? "Rename failed. Please try again.");
     } finally {
       setSubmitting(false);
     }
